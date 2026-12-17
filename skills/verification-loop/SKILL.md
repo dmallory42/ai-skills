@@ -1,6 +1,6 @@
 ---
 name: verification-loop
-description: Plan and execute bounded verification for code changes, including builds, tests and browser smoke checks. Invoke before running checks and when verification repeats, stalls or hits environment failures. Not a substitute for repository requirements or a general environment-repair task.
+description: Plan and execute verification for code and UI changes, including builds, tests, and browser/visual checks. Invoke before running checks, after any UI or CSS edit, and when verification repeats, stalls or hits environment failures. Not a substitute for repository requirements or a general environment-repair task.
 ---
 
 # Verification loop
@@ -17,7 +17,7 @@ Verify the requested change, not every possibility. Run the required checks, reu
 
 ## Pick a finite check set
 
-Tell the user what you'll check and what counts as done; small routine fixes don't need this. Separate required repository checks from behaviour-specific evidence, and pick the smallest commands and representative browser scenarios. Don't add a full build, broad suite or extra scenario by default.
+Tell the user what you'll check and what counts as done; small routine fixes don't need this. Separate required repository checks from behaviour-specific evidence. Default to the smallest commands and representative scenarios; expand to every affected view, tab, sub-page and state for UI/design changes or when the user asks for thorough testing.
 
 For multi-step work, keep a ledger in the task's scratch directory: check, scope/version, result and evidence, rerun condition. Record what actually ran. Results from earlier in the conversation still count when their inputs haven't changed, including after compaction. For command batches, use the [evidence runner](references/execution.md).
 
@@ -29,6 +29,13 @@ For multi-step work, keep a ledger in the task's scratch directory: check, scope
 - For runs over a minute, keep the command, start time, output and exit status inspectable, and give an update after two minutes. Don't kill a slow check that is progressing.
 - In browsers, inspect the DOM, accessible names and URL before choosing a locator or wait. Detect login redirects first. After a timeout, inspect the page and requests once instead of guessing another label.
 - Capture each UI state once and reuse the screenshot unless that UI changed.
+
+## Visual verification (UI and design changes)
+
+- DOM/style checks (`getBoundingClientRect`, `getComputedStyle`) prove a rule applied, not that the UI renders cleanly. After the final edit, screenshot every affected view, tab, sub-page and state.
+- Capture screenshots at 2x Retina DPI (`deviceScaleFactor: 2`, `scale: 'device'`), not 1x CSS pixels.
+- Pass the final screenshots (and any Figma/design reference) to a read-only subagent with no fix rationale, and have it report any visual defects or unintended changes.
+- Before handing off for design or manual review, link the labelled screenshots so the user can review them first.
 
 ## Contain troubleshooting
 

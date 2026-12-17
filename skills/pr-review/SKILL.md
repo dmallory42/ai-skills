@@ -49,6 +49,8 @@ Use fixtures when external integrations are unavailable, and state that limitati
 
 Once the changed flow and relevant failure paths are verified on the reviewed revision, stop testing unless a failure, new change or specific unresolved risk warrants another check. Complete relevant checks you can perform before concluding or suggesting that a human perform them. Keep the repository's independent human approval requirement separate from technical verification.
 
+Verify your own review suggestions before putting them in a draft — including anything surfaced by a subagent. Before claiming a token, API, or mock is missing or unused, check the resolved package version (including nested pnpm stores), the relevant MCP/docs, or actual execution; before proposing a test or DOM refactor, run the test or check the layout in the browser (reverting any temporary check edits afterwards). Drop any suggestion you haven't verified or mark it explicitly as an unverified question.
+
 ## Write each finding
 
 Anchor every finding to the narrowest useful `path:line` location. Keep it to about three short sentences:
@@ -84,6 +86,7 @@ In the draft:
 - Write each ask as the concrete fix with its reason in one clause. Leave out background the author already knows.
 - Leave out how the author answered bot findings (CodeRabbit, Copilot and so on) unless their answer is dangerously wrong, such as dismissing a real security or data-loss finding. Still verify those answers and report them to Daniel in the assessment.
 - Offer wording and doc nitpicks as inline ```` ```suggestion ```` comments on exact head-revision lines, keeping the original indentation, with the body saying they're inline. Post body and comments together through `gh api .../reviews`.
+- Put each ask in one place only: don't repeat points already covered in the review body as inline comments (reserve inline comments for standalone, line-specific nits or suggestions).
 - When the author is non-technical and works through an AI assistant, make each blocking finding a numbered, self-contained work order: title, evidence, then "Fix:" with file#line anchors, the APIs to use and a reference example. Put questions only the author can answer in their own section. Don't comment on the assistant in the review.
 
 When Daniel approves posting and there are no blockers or open questions, submit it as an approving review (`gh pr review --approve`), not a comment.
